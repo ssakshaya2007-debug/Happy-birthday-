@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Happy Birthday Appa ❤️</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      overflow:hidden;
+    }
+
+    /* ================= FIRST PAGE ================= */
+
+    #welcomePage{
+      width:100%;
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      background:linear-gradient(135deg,#000428,#004e92);
+      color:white;
+      text-align:center;
+      overflow:hidden;
+      position:relative;
+      padding:20px;
+    }
+
+    #welcomePage h1{
+      font-size:3.2rem;
+      margin-bottom:20px;
+      animation:glow 2s infinite alternate;
+    }
+
+    #welcomePage p{
+      font-size:1.4rem;
+      margin-bottom:35px;
+      opacity:0.95;
+      line-height:1.7;
+    }
+
+    #openBtn{
+      padding:18px 40px;
+      border:none;
+      border-radius:50px;
+      background:linear-gradient(45deg,#ff4e50,#ff9966);
+      color:white;
+      font-size:1.3rem;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.4s;
+      box-shadow:0 0 20px rgba(255,255,255,0.4);
+    }
+
+    #openBtn:hover{
+      transform:scale(1.1);
+    }
+
+    /* ================= SECOND PAGE ================= */
+
+    #birthdayPage{
+      display:none;
+      width:100%;
+      height:100vh;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#ff512f,#dd2476);
+      position:relative;
+      overflow:hidden;
+      padding:20px;
+    }
+
+    .container{
+      text-align:center;
+      background:rgba(255,255,255,0.18);
+      padding:70px 55px;
+      border-radius:40px;
+      backdrop-filter:blur(12px);
+      box-shadow:0 10px 35px rgba(0,0,0,0.35);
+      color:white;
+      animation:fadeIn 2s ease;
+      z-index:2;
+
+      width:95%;
+      max-width:750px;
+    }
+
+    .container h1{
+      font-size:4rem;
+      margin-bottom:20px;
+      animation:bounce 2s infinite;
+    }
+
+    .container h2{
+      font-size:2.3rem;
+      margin-bottom:25px;
+    }
+
+    .container p{
+      font-size:1.5rem;
+      line-height:1.8;
+    }
+
+    .heart{
+      font-size:2.5rem;
+      margin-top:20px;
+      animation:heartbeat 1s infinite;
+    }
+
+    .giftBtn{
+      margin-top:35px;
+      padding:18px 40px;
+      border:none;
+      border-radius:50px;
+      background:linear-gradient(45deg,#00f260,#0575e6);
+      color:white;
+      font-size:1.3rem;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.4s;
+      box-shadow:0 0 20px rgba(255,255,255,0.4);
+    }
+
+    .giftBtn:hover{
+      transform:scale(1.1);
+    }
+
+    /* ================= POPUP ================= */
+
+    .popup{
+      position:fixed;
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%) scale(0);
+
+      width:92%;
+      max-width:650px;
+
+      background:linear-gradient(135deg,#ff6a00,#ee0979);
+      padding:60px 45px;
+      border-radius:40px;
+      text-align:center;
+      color:white;
+      box-shadow:0 0 35px rgba(0,0,0,0.45);
+      z-index:100;
+      transition:0.4s;
+    }
+
+    .popup.show{
+      transform:translate(-50%,-50%) scale(1);
+    }
+
+    .popup h2{
+      font-size:2.8rem;
+      margin-bottom:20px;
+    }
+
+    .popup p{
+      font-size:1.4rem;
+      line-height:1.9;
+    }
+
+    .closeBtn{
+      margin-top:30px;
+      padding:15px 35px;
+      border:none;
+      border-radius:40px;
+      background:white;
+      color:#ee0979;
+      font-weight:bold;
+      cursor:pointer;
+      font-size:1.2rem;
+    }
+
+    .closeBtn:hover{
+      transform:scale(1.08);
+    }
+
+    /* ================= BALLOONS ================= */
+
+    .balloon{
+      position:absolute;
+      bottom:-150px;
+      width:85px;
+      animation:float 10s infinite ease-in;
+    }
+
+    /* ================= STARS ================= */
+
+    .star{
+      position:absolute;
+      color:white;
+      animation:twinkle 2s infinite alternate;
+      font-size:22px;
+    }
+
+    /* ================= ANIMATIONS ================= */
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes bounce{
+      0%,100%{
+        transform:translateY(0);
+      }
+      50%{
+        transform:translateY(-10px);
+      }
+    }
+
+    @keyframes heartbeat{
+      0%{
+        transform:scale(1);
+      }
+      50%{
+        transform:scale(1.2);
+      }
+      100%{
+        transform:scale(1);
+      }
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0) rotate(0deg);
+      }
+      100%{
+        transform:translateY(-120vh) rotate(360deg);
+      }
+    }
+
+    @keyframes glow{
+      from{
+        text-shadow:0 0 10px #fff;
+      }
+      to{
+        text-shadow:0 0 25px #ffccff;
+      }
+    }
+
+    @keyframes twinkle{
+      from{
+        opacity:0.3;
+      }
+      to{
+        opacity:1;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= FIRST PAGE ================= -->
+
+  <div id="welcomePage">
+
+    <div class="star" style="top:10%;left:20%;">✨</div>
+    <div class="star" style="top:20%;left:70%;">⭐</div>
+    <div class="star" style="top:60%;left:15%;">✨</div>
+    <div class="star" style="top:75%;left:80%;">⭐</div>
+
+    <h1>💌 A Small Surprise For You Appa 💌</h1>
+
+    <p>
+      Your daughter created something special just for you ❤️
+    </p>
+
+    <button id="openBtn" onclick="openBirthdayPage()">
+      Open Surprise ✨
+    </button>
+
+  </div>
+
+
+  <!-- ================= SECOND PAGE ================= -->
+
+  <div id="birthdayPage">
+
+    <!-- BALLOONS -->
+
+    <img src="https://cdn-icons-png.flaticon.com/512/3468/3468373.png"
+    class="balloon"
+    style="left:10%; animation-duration:8s;">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/3468/3468373.png"
+    class="balloon"
+    style="left:45%; animation-duration:10s; width:95px;">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/3468/3468373.png"
+    class="balloon"
+    style="left:80%; animation-duration:7s; width:80px;">
+
+    <div class="container">
+
+      <h1>🎉 Happy Birthday Appa 🎂</h1>
+
+      <h2>You are my biggest strength ❤️</h2>
+
+      <p>
+        Wishing you endless happiness,<br>
+        good health, peace and success always ✨
+      </p>
+
+      <div class="heart">❤️</div>
+
+      <p style="margin-top:25px;">
+        — With Love,<br>
+        <b>Akshaya</b>
+      </p>
+
+      <button class="giftBtn" onclick="showPopup()">
+        Open Gift 🎁
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- ================= POPUP ================= -->
+
+  <div class="popup" id="popup">
+
+    <h2>🎂 Happy Birthday Appa ❤️</h2>
+
+    <p>
+      You mean the world to me ✨<br><br>
+
+      Thank you for always supporting me,
+      protecting me and making me smile ❤️
+    </p>
+
+    <button class="closeBtn" onclick="closePopup()">
+      Close ✨
+    </button>
+
+  </div>
+
+
+  <!-- ================= JAVASCRIPT ================= -->
+
+  <script>
+
+    function openBirthdayPage(){
+
+      document.getElementById("welcomePage").style.display = "none";
+
+      document.getElementById("birthdayPage").style.display = "flex";
+
+    }
+
+    function showPopup(){
+
+      document.getElementById("popup").classList.add("show");
+
+    }
+
+    function closePopup(){
+
+      document.getElementById("popup").classList.remove("show");
+
+    }
+
+  </script>
+
+</body>
+</html>
